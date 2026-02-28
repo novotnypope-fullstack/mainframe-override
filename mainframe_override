@@ -1,0 +1,16 @@
+cat > submission.sql << 'EOF'
+-- mainframe override sql detective work
+
+-- rubric 1: forum post april 2048 mentioning emptystack + dad
+SELECT *
+FROM forum_posts
+WHERE date >= '2048-04-01' 
+  AND date < '2048-05-01'
+  AND content ILIKE '%emptystack%'
+  AND content ILIKE '%dad%';
+
+-- rubric 2: first + last name of the forum post author
+SELECT first_name, last_name
+FROM forum_accounts
+WHERE username = 'smart-money-44';
+EOF
